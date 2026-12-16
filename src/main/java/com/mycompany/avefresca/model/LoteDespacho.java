@@ -8,6 +8,9 @@ public abstract class LoteDespacho implements Etiquetable {
     private String estado;
     private Cliente cliente;
 
+    public LoteDespacho() {
+    }
+
     public LoteDespacho(String codigo, double pesoKg, double cadenaFrio, String direccionEntrega, String estado, Cliente cliente) {
         this.codigo = codigo;
         this.pesoKg = pesoKg;
@@ -83,6 +86,6 @@ public abstract class LoteDespacho implements Etiquetable {
     
     
     
-    
+   
     
 }
