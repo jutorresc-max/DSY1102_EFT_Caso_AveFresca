@@ -31,22 +31,26 @@ public class Pavo extends LoteDespacho {
 
     @Override
     public String getTipoProducto() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return "Pavo";
     }
 
     @Override
     public String getDetalleEspecifico() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return presentacion +"(" +diasDuracion+ " dias)";
     }
 
     @Override
     public double calcularValorTotal() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        double total=getPesoKg()*4000;
+        if ("Trozado".equalsIgnoreCase(presentacion)) {
+            total+=10000;
+        }
+        return total;
     }
 
     @Override
     public String generarEtiqueta() {
-        return super.generarEtiqueta(); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+        return "PAVO" +super.generarEtiqueta() + " | "+presentacion+" | Duracion "+diasDuracion+ "dias";
     }
     
     

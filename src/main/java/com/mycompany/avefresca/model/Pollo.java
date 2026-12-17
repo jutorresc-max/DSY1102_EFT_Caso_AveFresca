@@ -31,24 +31,25 @@ public class Pollo extends LoteDespacho {
     
     @Override
     public String getTipoProducto() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return "Pollo";
     }
 
     @Override
     public String getDetalleEspecifico() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return tipoCorte + " - " + categoria;
     }
 
     @Override
     public double calcularValorTotal() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        double total=getPesoKg()*2500;
+        if ("Premium".equalsIgnoreCase(categoria)) {
+            total+=6000;
+        }
+        return total;
     }
 
     @Override
     public String generarEtiqueta() {
-        return super.generarEtiqueta(); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
-    }
-    
-    
-    
+        return "POLLO " +super.generarEtiqueta() + "| Corte: " +tipoCorte+ " ("+categoria+")";
+    }    
 }

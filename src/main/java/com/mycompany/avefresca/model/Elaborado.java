@@ -31,23 +31,24 @@ public class Elaborado extends LoteDespacho {
 
     @Override
     public String getTipoProducto() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return "Elaborado";
     }
 
     @Override
     public String getDetalleEspecifico() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return producto+ "("+ cantidadCajas+ " cajas)";
     }
 
     @Override
     public double calcularValorTotal() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        return 15000+(cantidadCajas*3000);
     }
 
     @Override
     public String generarEtiqueta() {
-        return super.generarEtiqueta(); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+        return "ELABORADO" +super.generarEtiqueta()+ " | " +producto+ " ("+cantidadCajas+ "cajas)";
     }
+    
     
     
     
