@@ -1,0 +1,34 @@
+create  database AveFresca;
+use AveFresca;
+
+create table CLIENTE (
+    RUT varchar(12) PRIMARY KEY,
+    NOMBRE_COMERCIAL varchar (80) not null,
+    TELEFONO varchar(9) not null
+);
+
+create table LOTE_DESPACHO (
+    CODIGO varchar(10) PRIMARY KEY,
+    PESO_KG DOUBLE not null,
+    CADENA_FRIO varchar(15) not null,
+    DIRECCION_ENTREGA varchar(120) not null,
+    ESTADO varchar(25) not null,
+    TIPO varchar(15) not null,
+    RUT_CLIENTE varchar(12) not null,
+    TIPO_CORTE varchar(20),
+    CATEGORIA varchar(20),
+    PRESENTACION varchar(20),
+    DIAS_DURACION INT,
+    PRODUCTO varchar(25),
+    CANTIDAD_CAJAS INT,
+    FOREIGN KEY (RUT_CLIENTE) REFERENCES CLIENTE(RUT)
+);
+
+insert into CLIENTE values ('67761776-1', 'Supermercado Tumbo', '982199065');
+insert into CLIENTE values ('76542213-4', 'Carniceria DiMarco', '909213464');
+insert into CLIENTE values ('77928021-K', 'Supermercado San Francisco', '972929811');
+
+insert into LOTE_DESPACHO values ('AVF1050', 120.0, 'Refrigerado', 'Calle Tiuque 5050, Melipilla', 'Preparado', 'Pollo', '67761776-1', 'Pechuga', 'Premium', null, null, null, null);
+insert into LOTE_DESPACHO values ('AVF2050', 120.0, 'Congelado', 'Calle Libertad 1660, Independencia', 'En Camara de Frio', 'Pavo', '76542213-4', null, null, 'Trozado', 90, null, null);
+insert into LOTE_DESPACHO values ('AVF3070', 50.0, 'Refrigerado', 'Calle Madrid 4070, Melipilla', 'En ruta', 'Elaborado', '77928021-K', null, null, null, null, 'Hamburguesas', 20);
+insert into LOTE_DESPACHO values ('AVF5070', 200.0, 'Refrigerado', 'Calle Tiuque 5050, Melipilla', 'Entregado', 'Pollo', '67761776-1', 'Entero', 'Estándar', null, null, null, null);
